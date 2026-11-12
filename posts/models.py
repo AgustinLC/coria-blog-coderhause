@@ -27,7 +27,7 @@ class Post(models.Model):
     
     #Define metadatos o configuraciones globales que afectan el comportamiento de este modelo (Posts)
     class Meta:
-        ordering = ["-fecha_creacion"]
+        ordering = ["-fecha_creacion"] #Indica orden desc en atributo fecha_creacion
     
     #Define cómo se mostrará el objeto cuando Django necesite representarlo como texto en el panel de administracion.
     def __str__(self):

@@ -2,10 +2,18 @@
 {% extends 'base.html' %}
 
 <!--Enviamos el titulo de la pestaña al archivo base.html-->
-{% block title %}Lista de posts{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 
 <!--Rellenamos el contenido-->
 {% block content %}
-    <h1>Lista de posts</h1>
+    <h1>{{ age_title }}</h1>
     <p>BUenas aca se mostrara la lista de todos los posts publicados</p>
+    {% for post in posts %}
+        <h2>{{ post.titulo }}</h2>
+        <p>Escrito por {{ post.autor }}</p>
+        <p>Contenido: <strong>{{ post.contenido|truncatewords:30 }}</strong></p>
+        <p>Fecha de creacion: {{post.fecha_creacion|date:"d/m/y"}}</p>
+    {% empty %}
+    <p>Aun no hay posts publicados</p>
+    {% endfor %}
 {% endblock %}

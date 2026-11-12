@@ -1,3 +1,4 @@
+from .models import Post
 from django.shortcuts import render
 from django.http import HttpResponse
 
@@ -9,7 +10,14 @@ def inicio (request):
 
 # Función/Vista para mostrar todos los posts
 def lista_posts(request):
-    return HttpResponse("Listado de posts")
+    posts = Post.objects.all()
+    page_title = "Últimos posts"
+    
+    contexto = {
+        "posts": posts,
+        "page_title": "Últimos posts"
+        }
+    return render(request, "posts/lista_posts.html", contexto)
 
 # Funcion/Vista para mostrar la pagina de contactos
 def contacto (request):
