@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 # Create your models here.
 
@@ -22,8 +23,8 @@ class Post(models.Model):
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     #Atributo/Campo de modelo estado, donde el auto eligue el estado en el que se encuentra el post
     estado = models.CharField(max_length=20, choices=ESTADOS, default="borrador")
-    
-    # Atributo -> Campos de modelo 
+    #Atributo/Campo de modelo que guarda textos compatibles con URLs
+    slug = models.SlugField(max_length=220, unique=True, blank=True, null=True)
     
     #Define metadatos o configuraciones globales que afectan el comportamiento de este modelo (Posts)
     class Meta:
@@ -32,3 +33,10 @@ class Post(models.Model):
     #Define cómo se mostrará el objeto cuando Django necesite representarlo como texto en el panel de administracion.
     def __str__(self):
         return self.titulo
+    
+    # Define como se debe guardar el atributo slug, lo crea automaticamente
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.titulo)
+        
+        super().save(*args, **kwargs)

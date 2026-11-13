@@ -1,0 +1,18 @@
+<!--Heredamos la estructura del archivo base.html-->
+{% extends 'base.html' %}
+
+<!--Envio el titulo de la pestaña al archivo base-->
+{% block title %}Post con id{% endblock %}
+
+<!--Completamos el contenido-->
+{% block content %}
+    <h1>{{ title_page }}</h1>
+
+    <p>{{ post.titulo }}</p>
+    <p>{{ post.contenido }}</p>
+    <p>Autor: {{ post.autor }}</p>
+    <p>Fecha de creación: {{ post.fecha_creacion }}</p>
+
+    <!--Bototn para volver al lista de post-->
+    <a href="{% url 'posts:lista_posts' %}">Volver a la lista de posts</a>
+{% endblock %}

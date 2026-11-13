@@ -1,0 +1,25 @@
+<!-- Heredo de base.html -->
+ {% extends 'base.html' %}
+
+<!-- Envio el titulo de la pestaña a base.html -->
+{% block title %}Crear Post{% endblock %}
+
+<!-- Rellenamos el contenido y lo pasamos a base.html -->
+{% block content %}
+
+    <!--Boton para volver a la lista de post-->
+    <a href="{% url 'posts:lista_posts' %}">Volver a la lista de posts</a>
+
+    <!--Titulo de la pagina-->
+    <h2>{{ title_page }}</h2>
+
+    <!--Formulario para crear un nuevo post-->
+    <p>Aqui se va a mostarar el model form</p>
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p}}
+
+        <button type="submit">{{ texto_button }}</button>
+    </form>
+{% endblock %}

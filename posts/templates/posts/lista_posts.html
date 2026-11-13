@@ -1,15 +1,26 @@
-<!--Heredamos la estructura del archivo base.html-->
+<!-- Heredamos la estructura del archivo base.html -->
 {% extends 'base.html' %}
 
-<!--Enviamos el titulo de la pestaña al archivo base.html-->
+<!-- Enviamos el titulo de la pestaña al archivo base.html -->
 {% block title %}{{ page_title }}{% endblock %}
 
-<!--Rellenamos el contenido-->
+<!-- Rellenamos el contenido -->
 {% block content %}
-    <h1>{{ age_title }}</h1>
-    <p>BUenas aca se mostrara la lista de todos los posts publicados</p>
+    <!-- Ruta para poder crear un nuevo post -->
+    <a href="{% url 'posts:crear_post' %}">Crear un nuevo post</a>
+
+    <!--Titulo de la pagina-->
+    <h1>{{ page_title }}</h1>
+    <p>Buenas aca se mostrara la lista de todos los posts publicados</p>
+
+    <!--Lista de los post-->
     {% for post in posts %}
-        <h2>{{ post.titulo }}</h2>
+        <!--Convierte el titulo del post en un enlace para ver detalle-->
+        <h2>
+            <a href={% url 'posts:detalle_post' post.slug %}>
+                {{ post.titulo }}
+            </a>
+        </h2>
         <p>Escrito por {{ post.autor }}</p>
         <p>Contenido: <strong>{{ post.contenido|truncatewords:30 }}</strong></p>
         <p>Fecha de creacion: {{post.fecha_creacion|date:"d/m/y"}}</p>
