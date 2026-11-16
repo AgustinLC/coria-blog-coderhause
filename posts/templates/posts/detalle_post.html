@@ -8,7 +8,15 @@
 {% block content %}
     <h1>{{ title_page }}</h1>
 
+    <!--Boton para poder editar este post-->
+    <a href="{% url 'posts:editar_post' post.slug %}">Editar este post</a>
+    <!--Boton para eliminar el post-->
+    <a href="{% url 'posts:eliminar_post' post.slug %}">Eliminar post</a>
+
     <p>{{ post.titulo }}</p>
+    {% if post.imagen %}
+        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" width="600" />
+    {% endif %}
     <p>{{ post.contenido }}</p>
     <p>Autor: {{ post.autor }}</p>
     <p>Fecha de creación: {{ post.fecha_creacion }}</p>

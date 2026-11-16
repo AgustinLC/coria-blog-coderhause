@@ -1,0 +1,19 @@
+<!--Heredo la estructura de base.html-->
+{% extends "base.html" %}
+
+<!--Le envio el titulo de la pestaña a base.html-->
+{% block title %}Eliminar post{% endblock %}
+
+<!--Relleno el contenido-->
+{% block content %}
+
+    <h1>Eliminar post</h1>
+    <p>¿Estás seguro de que quieres eliminar el siguiente post?</p> 
+    <h2>{{ post.titulo }}</h2>
+    <p>{{ post.contenido|truncatewords:30 }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">{{ text_button }}</button>
+    </form>
+    <a href="{% url 'posts:detalle_post' post.slug %}">Cancelar</a>
+{%endblock%}

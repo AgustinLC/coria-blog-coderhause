@@ -15,7 +15,7 @@
 
     <!--Formulario para crear un nuevo post-->
     <p>Aqui se va a mostarar el model form</p>
-    <form method="post">
+    <form method="post", enctype="multipart/form-data">
         {% csrf_token %}
 
         {{ form.as_p}}

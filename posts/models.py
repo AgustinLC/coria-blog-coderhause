@@ -25,6 +25,8 @@ class Post(models.Model):
     estado = models.CharField(max_length=20, choices=ESTADOS, default="borrador")
     #Atributo/Campo de modelo que guarda textos compatibles con URLs
     slug = models.SlugField(max_length=220, unique=True, blank=True, null=True)
+    #Atributo/Campo de modelo que guarda una URL de imagen
+    imagen = models.ImageField(upload_to="posts/", null=True, blank=True)
     
     #Define metadatos o configuraciones globales que afectan el comportamiento de este modelo (Posts)
     class Meta:

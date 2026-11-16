@@ -1,0 +1,23 @@
+<!--Heredo la estructura de base.html-->
+{% extends "base.html" %}
+
+<!--Envio a base.html el titulo de la pestaña-->
+{% block title %}Editar post{% endblock %}
+
+<!--Relleno el contenido-->
+{% block content %}
+    <!--Titulo de la pagina-->
+    <h2>{{ post.titulo }}</h2>
+
+    <!--Muestro el formulario con los datos del post-->
+    <form method="post", enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">{{ text_button }}</button>
+    </form>
+
+    <!--Bototn para volver al detalle del posts-->
+    <a href="{%url 'posts:detalle_post' post.slug %}">Volver al detalle de post</a>
+{% endblock %}
