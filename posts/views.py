@@ -1,5 +1,7 @@
-from .models import Post
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponseForbidden
+from django.contrib.auth.decorators import login_required
+from .models import Post
 from .forms import PostForm
 
 # Create your views here.
@@ -19,13 +21,16 @@ def lista_posts(request):
     return render(request, "posts/lista_posts.html", contexto)
 
 # Funcion/Vista para crear un nuevo post
+@login_required
 def crear_post (request):
     
     #Si la request es de tipo POST, obtene los datos que vienen y guardalos en el formulario 
     if request.method == "POST":
         form = PostForm(request.POST, request.FILE)
         if form.is_valid():
-            form.save()
+            post = form.save(commit=False)
+            post.autor = request.user
+            post.save()
             return redirect("posts:lista_posts")
         
     # Si es de tipo GET, solo mostra un formulario vacio
@@ -42,12 +47,17 @@ def crear_post (request):
     return render(request, "posts/crear_post.html", contexto)
 
 # Funcion/Vista para editar un post
+@login_required
 def editar_post (request, slug):
     
     #Obtengo el post que vamos a editar y lo guardo en una variable
     post = get_object_or_404(Post, slug=slug)
     
-    #Si el peticion es de tipo POST obtengo los cambios que se hicieron 
+    #Verifico que el post que se quiere editar sea del usuario logeado
+    if post.autor != request.user:
+        return HttpResponseForbidden("No tenés permiso para editar este post.")
+    
+    #Si la peticion es de tipo POST obtengo los cambios que se hicieron 
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES, instance=post)
         
@@ -85,10 +95,15 @@ def detalle_post (request, slug):
     return render(request, "posts/detalle_post.html", contexto)
 
 # Funcion/Vista para eliminar un post
+@login_required
 def eliminar_post (request, slug):
     
     # Obtengo el post a traves del slug y lo guardo en una variable
     post = get_object_or_404(Post, slug=slug)
+    
+    #Verifico que el post que se quiere eliminar sea del usuario logeado
+    if post.autor != request.user:
+        return HttpResponseForbidden("No tenés permisos para eliminar este post")
     
     #Si el usuario confirma que elimina, obtengo un metodo POST
     if request.method == "POST":

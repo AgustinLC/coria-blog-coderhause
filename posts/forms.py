@@ -9,13 +9,12 @@ class PostForm(forms.ModelForm):
         model = Post
         
         #Indica que campos del modelo debe mostrar en el formulario
-        fields = ["titulo", "contenido", "autor", "estado", "imagen"]
+        fields = ["titulo", "contenido", "estado", "imagen"]
         
         #Personaliza los textos visibles y campos HTML
         labels = {
             "titulo": "Título",
             "contenido": "Contenido",
-            "autor": "Autor",
             "estado": "Estado",
             "imagen": "Imagen destacada"
         }
@@ -28,7 +27,4 @@ class PostForm(forms.ModelForm):
                 "placeholder": "Escribe el contenido del post",
                 "rows": 6
             }),
-            "autor": forms.TextInput(attrs={
-                "placeholder": "Nombre del autor"
-            })
         }

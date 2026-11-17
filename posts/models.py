@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from django.conf import settings
 
 # Create your models here.
 
@@ -18,7 +19,7 @@ class Post(models.Model):
     #Atributo/Campo de modelo contenido, donde el autor redacta el post
     contenido = models.TextField()
     #Atributo/Campo de modelo autor, donde se muestra el nombre del autor del post
-    autor = models.CharField(max_length=20)
+    autor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,null=True, blank=True)
     #Atributo/Campo de modelo fecha, donde se indica la fechad e creaciond el posts
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     #Atributo/Campo de modelo estado, donde el auto eligue el estado en el que se encuentra el post

@@ -21,7 +21,7 @@
                 {{ post.titulo }}
             </a>
         </h2>
-        <p>Escrito por {{ post.autor }}</p>
+        <p>Escrito por {{ post.autor.get_full_name }}</p>
         <p>Contenido: <strong>{{ post.contenido|truncatewords:30 }}</strong></p>
         <p>Fecha de creacion: {{post.fecha_creacion|date:"d/m/y"}}</p>
     {% empty %}
