@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     
     # Aplicaciones propias 
     'posts.apps.PostsConfig', 
+    'accounts.apps.AccountsConfig'
 ]
 
 MIDDLEWARE = [
@@ -130,3 +131,9 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Redirect upon login
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "posts:lista_posts"
+LOGOUT_REDIRECT_URL = "posts:lista_posts"

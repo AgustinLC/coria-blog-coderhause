@@ -8,11 +8,18 @@
 <body>
     <header>
         <h1>Mi Blog</h1>
-
+        {% if user.is_authenticated %}
+            <span>Hola, {{ user.username }}</span>
+            <form action="{% url 'accounts:logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Cerrrar sesión</button>
+            </form>
+        {% else %}
+            <span>Bienvenido, invitado</span>
+            <a href="{% url 'accounts:login' %}">Iniciar sesión</a>
+        {% endif %}
         <nav>
-            <a href="{% url 'posts/lista_posts'}">Posts</a>
-            <a href="">Contacto</a>
-            <a href="">Lista de posts</a>
+            <a href="{% url 'posts:lista_posts' %}">Posts</a>
         </nav>
     </header>
 

@@ -1,0 +1,26 @@
+<!--Heredo de base.html-->
+{% extends "base.html" %}
+
+<!--Envio el titulo de la pestaña a base.html-->
+{% block title %}Registrarse{% endblock %}
+
+<!--Relleno el contenido-->
+{% block content  %}
+
+    <h2>{{ title_page }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div>
+                <p>Revisá los datos ingresados:</p>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button type="submit">{{ texto_boton }}</button>
+    </form>
+{% endblock  %}

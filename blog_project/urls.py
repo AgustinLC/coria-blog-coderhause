@@ -21,7 +21,10 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    #Incluye todas las rutas de la app posts
     path('posts/', include("posts.urls")),
+    #Incluye todas las rutas de la app accounts
+    path('accounts/', include("accounts.urls")),
 ]
 
 if settings.DEBUG:
