@@ -1,0 +1,19 @@
+<!--Heredo de base.html-->
+{% extends "base.html" %}
+
+<!--Le envio el titulo de la pestaña a base.html-->
+{% block title %}{{ titulo_pagina }}{% endblock %}
+
+<!--Cargo el contenido dentro de base.html-->
+{% block content %}
+    <h1>Perfil</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">{{ texto_boton }}</button>
+    </form>
+
+    <a href="{% url 'posts:lista_posts' %}">Volver</a>
+{% endblock %}

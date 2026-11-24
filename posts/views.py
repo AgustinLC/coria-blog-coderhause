@@ -24,7 +24,7 @@ def lista_posts(request):
 @login_required
 def crear_post (request):
     
-    #Si la request es de tipo POST, obtene los datos que vienen y guardalos en el formulario 
+    #Si la request es de tipo POST, obtiene los datos que vienen y guardalos en el formulario 
     if request.method == "POST":
         form = PostForm(request.POST, request.FILE)
         if form.is_valid():

@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 
 # Create your models here.
 
-# El modelo de cuentas no se crea ya que se utiliza por defecto el de Django
+# El modelo de User no se crea ya que se utiliza por defecto el de Django
 
 # Modelo para el perfil de las cuentas de usuarios
 class Perfil (models.Model):

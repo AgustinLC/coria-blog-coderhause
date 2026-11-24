@@ -12,4 +12,6 @@ urlpatterns = [
     path("login/", LoginView.as_view(template_name="accounts/login.html"), name="login"),
     #URL que utiliza vista predeterminada de Django para deslogearse
     path("logout/", LogoutView.as_view(template_name="accounts/logout.html"), name="logout"),
+    #URL que se utiliza para ver/editar el perfil del usuario
+    path("editar_perfil/", views.editar_perfil, name="editar_perfil"),
 ]
