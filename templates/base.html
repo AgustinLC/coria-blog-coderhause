@@ -14,7 +14,7 @@
                 {% csrf_token %}
                 <button type="submit">Cerrrar sesión</button>
             </form>
-            <a href="{% url 'accounts:editar_perfil' %}">Perfil</a>
+            <a href="{% url 'accounts:perfil' %}">Perfil</a>
         {% else %}
             <span>Bienvenido, invitado</span>
             <a href="{% url 'accounts:login' %}">Iniciar sesión</a>

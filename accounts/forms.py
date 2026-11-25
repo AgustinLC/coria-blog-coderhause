@@ -48,7 +48,7 @@ class RegistroUsuarioForm(UserCreationForm):
             }),
         }
         
-# Formulario para editar el perfil de un usuario
+#Formulario para editar el perfil de un usuario
 class PerfilUsuarioForm(forms.ModelForm):
     class Meta:
         

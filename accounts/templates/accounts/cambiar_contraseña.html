@@ -1,0 +1,20 @@
+<!-- Heredamos la estructura del archivo base.html -->
+{% extends "base.html" %}
+
+<!--Le envio el titulo de la pestaña a base.html-->
+{% block title %}{{ titulo_pagina }}{% endblock %}
+
+<!--Cargo el contenido dentro de base.html-->
+{% block content %}
+    <h1>Cambiar contraseña</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Cambiar contraseña</button>
+    </form>
+
+    <a href="{% url 'accounts:perfil' %}">Salir</a>
+{% endblock %}

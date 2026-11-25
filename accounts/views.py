@@ -33,6 +33,20 @@ def registro_usuario(request):
 
     return render(request, "accounts/registro.html", contexto)
 
+@login_required
+def perfil(request):
+    
+    #Obtenemos el perfil que queremos mostrar en el template, si no tiene se le crea uno
+    perfil, creado = Perfil.objects.get_or_create(user=request.user)
+    
+    #Creo el contexto para que el template pueda renderizar
+    contexto = {
+        "perfil": perfil,
+        "titulo_pagina": "Perfil",
+    }
+    
+    return render(request, "accounts/perfil.html", contexto)
+
 # Funcion/Vista para editar un perfil de un usuario
 @login_required
 def editar_perfil(request):
