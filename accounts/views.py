@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import HttpResponseForbidden
 from .forms import RegistroUsuarioForm, PerfilUsuarioForm
 from .models import Perfil
@@ -33,6 +34,7 @@ def registro_usuario(request):
 
     return render(request, "accounts/registro.html", contexto)
 
+# Funcion/Vista para visualizar el perfil
 @login_required
 def perfil(request):
     
@@ -65,6 +67,7 @@ def editar_perfil(request):
         #Verifico que el formulario sea valido y lo guardo 
         if form.is_valid():
             form.save()
+            messages.success(request, "El perfil fue editado correctamente")
             return redirect("posts:lista_posts")
         
     #Si la peticion es de tipo GET solo muestro el formulario con los datos actuales

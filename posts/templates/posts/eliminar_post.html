@@ -7,14 +7,45 @@
 <!--Relleno el contenido-->
 {% block content %}
 
-    <h1>Eliminar post</h1>
-    <p>¿Estás seguro de que quieres eliminar el siguiente post?</p> 
-    <h2>{{ post.titulo }}</h2>
-    <p>{{ post.contenido|truncatewords:30 }}</p>
-    <p>Autor: {{ post.autor.first_name }}
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">{{ text_button }}</button>
-    </form>
-    <a href="{% url 'posts:detalle_post' post.slug %}">Cancelar</a>
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <!-- Tarjeta de confirmación -->
+            <div class="card-clean p-4 p-md-5 text-center">
+                <!-- Icono de advertencia -->
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger" style="width: 64px; height: 64px;">
+                    <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+                </div>
+
+                <h1 class="h3 fw-bold mb-2">Eliminar publicación</h1>
+                <p class="text-muted mb-4">
+                    ¿Estás seguro de que quieres eliminar este post? Esta acción no se puede deshacer.
+                </p>
+
+                <!-- Resumen del post a eliminar -->
+                <div class="bg-light border rounded-3 p-3 p-md-4 text-start mb-4">
+                    <h2 class="h5 fw-bold text-dark mb-2">{{ post.titulo }}</h2>
+                    <p class="text-muted small mb-3">
+                        {{ post.contenido|truncatewords:30 }}
+                    </p>
+                    <div class="d-flex align-items-center gap-2 small text-muted pt-2 border-top">
+                        <i class="bi bi-person-circle text-secondary"></i>
+                        <span>Autor: <strong class="text-dark">{{ post.autor.get_full_name|default:post.autor.username }}</strong></span>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <form method="post" class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                    {% csrf_token %}
+                    <a href="{% url 'posts:detalle_post' post.slug %}" class="btn btn-outline-secondary rounded-pill px-4 fw-medium">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-medium">
+                        <i class="bi bi-trash me-1"></i>{{ text_button|default:"Sí, eliminar post" }}
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
 {%endblock%}

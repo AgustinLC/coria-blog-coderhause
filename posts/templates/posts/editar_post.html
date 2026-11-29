@@ -6,18 +6,54 @@
 
 <!--Relleno el contenido-->
 {% block content %}
-    <!--Titulo de la pagina-->
-    <h2>{{ post.titulo }}</h2>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
 
-    <!--Muestro el formulario con los datos del post-->
-    <form method="post", enctype="multipart/form-data">
-        {% csrf_token %}
+            <!-- Navegación superior -->
+            <div class="mb-4">
+                <a href="{% url 'posts:detalle_post' post.slug %}" class="btn btn-light border btn-sm rounded-pill px-3 text-muted fw-medium">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al post
+                </a>
+            </div>
 
-        {{ form.as_p }}
+            <!-- Tarjeta del formulario -->
+            <div class="card-clean p-4 p-md-5">
+                <!-- Encabezado -->
+                <div class="mb-4 pb-3 border-bottom">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-2 fw-medium">
+                        Modo edición
+                    </span>
+                    <h1 class="h3 fw-bold mb-1">Modifica el contenido o actualiza la imagen de tu publicación.</h1>
+                </div>
 
-        <button type="submit">{{ text_button }}</button>
-    </form>
+                <!-- Formulario -->
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
 
-    <!--Bototn para volver al detalle del posts-->
-    <a href="{%url 'posts:detalle_post' post.slug %}">Volver al detalle de post</a>
+                    {% for field in form %}
+                        <div class="campo-formulario">
+                            <label>{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="error-campo">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <!-- Botones de acción -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{% url 'posts:detalle_post' post.slug %}" class="btn btn-outline-secondary rounded-pill px-auto fw-medium">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-auto fw-medium">
+                            <i class="bi bi-save me-1"></i>{{ text_button|default:"Guardar cambios" }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
 {% endblock %}

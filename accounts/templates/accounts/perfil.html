@@ -6,25 +6,98 @@
 
 <!--Le envio el contenido a base.html-->
 {% block content %}
-    <h1>Mi perfil</h1>
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-9 col-lg-7">
 
-    {% if perfil.avatar %}
-        <img src="{{ perfil.avatar.url }}" alt="Avatar" class="avatar-post" />
-    {% else %}
-        <p>No hay foto de perfil</p>
-    {% endif %}
+            <!-- Navegación superior -->
+            <div class="mb-4">
+                <a href="{% url 'posts:lista_posts' %}" class="btn btn-light border btn-sm rounded-pill px-3 text-muted fw-medium">
+                    <i class="bi bi-arrow-left me-1"></i>Volver a los posts
+                </a>
+            </div>
 
-    <p><strong>Usuario:</strong> {{ user.username }}</p>
-    <p><strong>Email:</strong> {{ user.email }}</p>
-    <p><strong>Biografía:</strong> {{ perfil.biografia }}</p>
-    {% if perfil.link_web %}
-        <p>
-            <strong>Web:</strong>
-            <a href="{{ perfil.link_web }}">{{ perfil.link_web }}</a>
-        </p>
-    {% endif %}
+            <!-- Tarjeta de Perfil -->
+            <div class="card-clean overflow-hidden">
+                <!-- Banner decorativo superior -->
+                <div class="profile-banner"></div>
 
-    <a href="{% url 'accounts:editar_perfil' %}">Editar perfil</a>
-    <a href="{% url 'accounts:cambiar_contraseña' %}">Cambiar contraseña</a>
-    <a href="{% url 'posts:lista_posts' %}">Volver</a>
+                <div class="px-4 px-md-5 pb-4 pb-md-5">
+                    <!-- Avatar y botones principales -->
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 profile-header-offset mb-4">
+                        <div>
+                            {% if perfil.avatar %}
+                                <img src="{{ perfil.avatar.url }}" alt="Avatar de {{ user.username }}" class="profile-avatar shadow-sm">
+                            {% else %}
+                                <div class="profile-avatar-placeholder shadow-sm">
+                                    {{ user.username|first|upper }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'accounts:editar_perfil' %}" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-medium">
+                                <i class="bi bi-pencil-square me-1"></i>Editar perfil
+                            </a>
+                            <a href="{% url 'accounts:cambiar_contraseña' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-medium">
+                                <i class="bi bi-shield-lock me-1"></i>Cambiar contraseña
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Nombre y usuario -->
+                    <div class="mb-4">
+                        <h1 class="h3 fw-bold mb-1">
+                            {{ user.get_full_name|default:user.username }}
+                        </h1>
+                        <p class="text-muted mb-0">@{{ user.username }}</p>
+                    </div>
+
+                    <!-- Biografía -->
+                    <div class="mb-4">
+                        <h2 class="h6 text-uppercase text-muted fw-semibold small mb-2">Sobre mí</h2>
+                        {% if perfil.biografia %}
+                            <p class="text-dark mb-0" style="line-height: 1.7;">
+                                {{ perfil.biografia|linebreaksbr }}
+                            </p>
+                        {% else %}
+                            <p class="text-muted fst-italic small mb-0">
+                                Todavía no agregaste una biografía. Podés completarla desde "Editar perfil".
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Detalles de contacto y enlaces -->
+                    <div class="bg-light border rounded-3 p-3 p-md-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <div class="small text-muted mb-1">
+                                    <i class="bi bi-envelope me-1 text-primary"></i>Correo electrónico
+                                </div>
+                                <div class="fw-medium text-dark text-break">
+                                    {{ user.email|default:"No especificado" }}
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="small text-muted mb-1">
+                                    <i class="bi bi-globe2 me-1 text-primary"></i>Sitio web
+                                </div>
+                                <div class="fw-medium">
+                                    {% if perfil.link_web %}
+                                        <a href="{{ perfil.link_web }}" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none text-break">
+                                            {{ perfil.link_web }} <i class="bi bi-box-arrow-up-right small ms-1"></i>
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted fw-normal">No especificado</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
 {% endblock %}

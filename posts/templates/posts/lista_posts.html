@@ -6,27 +6,117 @@
 
 <!-- Rellenamos el contenido -->
 {% block content %}
-    <!-- Ruta para poder crear un nuevo post -->
-    {% if user.is_authenticated %}
-        <a href="{% url 'posts:crear_post' %}">Crear un nuevo post</a>
-    {% endif %}
-    
-    <!--Titulo de la pagina-->
-    <h1>{{ page_title }}</h1>
-    <p>Buenas aca se mostrara la lista de todos los posts publicados</p>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom gap-3">
+        <div>
+            <h1 class="fw-bold mb-1">{{ page_title }}</h1>
+            <p class="text-muted mb-0">Explora las últimas publicaciones y artículos de la comunidad.</p>
+        </div>
+    </div>
 
-    <!--Lista de los post-->
-    {% for post in posts %}
-        <!--Convierte el titulo del post en un enlace para ver detalle-->
-        <h2>
-            <a href={% url 'posts:detalle_post' post.slug %}>
-                {{ post.titulo }}
-            </a>
-        </h2>
-        <p>Escrito por {{ post.autor.get_full_name }}</p>
-        <p>Contenido: <strong>{{ post.contenido|truncatewords:30 }}</strong></p>
-        <p>Fecha de creacion: {{post.fecha_creacion|date:"d/m/y"}}</p>
-    {% empty %}
-    <p>Aun no hay posts publicados</p>
-    {% endfor %}
+    <!-- Barra de búsqueda -->
+    <div class="row mb-4">
+        <div class="col-12 col-md-8 col-lg-6">
+            <form method="get" action="{% url 'posts:lista_posts' %}" class="d-flex gap-2">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted rounded-start-pill ps-3">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ busqueda }}"
+                        class="form-control border-start-0 rounded-end-pill shadow-none"
+                        placeholder="Buscar por título o contenido..."
+                        aria-label="Buscar posts"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary rounded-pill px-4 fw-medium">
+                    Buscar
+                </button>
+
+                <!-- Botón para limpiar la búsqueda si hay un filtro activo -->
+                {% if busqueda %}
+                    <a href="{% url 'posts:lista_posts' %}" class="btn btn-outline-secondary rounded-pill px-3 d-flex align-items-center" title="Limpiar búsqueda">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <!-- Grilla de posts (1 columna en móvil, 2 en tablet, 3 en escritorio) -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for post in posts %}
+            <div class="col">
+                <article class="card h-100 card-clean card-post border-0 position-relative">
+                    
+                    <!-- Imagen de portada (si el post tiene una) -->
+                    {% if post.imagen %}
+                        <img src="{{ post.imagen.url }}" class="card-img-top post-card-img" alt="{{ post.titulo }}">
+                    {% else %}
+                        <div class="post-card-img bg-light d-flex align-items-center justify-content-center border-bottom text-muted">
+                            <i class="bi bi-file-earmark-text fs-1 opacity-25"></i>
+                        </div>
+                    {% endif %}
+
+                    <!-- Cuerpo de la tarjeta -->
+                    <div class="card-body d-flex flex-column p-4">
+                        <!-- Fecha -->
+                        <div class="small text-muted mb-2">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            {{ post.fecha_creacion|date:"d/m/Y" }}
+                        </div>
+
+                        <!-- Título (stretched-link hace clickeable toda la tarjeta) -->
+                        <h2 class="h5 card-title fw-bold mb-2">
+                            <a href="{% url 'posts:detalle_post' post.slug %}" class="text-decoration-none text-dark stretched-link">
+                                {{ post.titulo }}
+                            </a>
+                        </h2>
+
+                        <!-- Extracto del contenido -->
+                        <p class="card-text text-muted small flex-grow-1 mb-4">
+                            {{ post.contenido|truncatewords:25 }}
+                        </p>
+
+                        <!-- Pie de tarjeta: Autor y flecha -->
+                        <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-auto">
+                            <div class="d-flex align-items-center gap-2 small">
+                                <i class="bi bi-person-circle text-primary fs-5"></i>
+                                <span class="fw-medium text-dark">
+                                    {{ post.autor.get_full_name|default:post.autor.username }}
+                                </span>
+                            </div>
+                            <span class="text-primary small fw-semibold">
+                                Leer más <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="card-clean text-center py-5 px-3">
+                    {% if busqueda %}
+                        <i class="bi bi-search fs-1 text-muted mb-3 d-block"></i>
+                        <h3 class="h5 fw-bold">No encontramos resultados para "{{ busqueda }}"</h3>
+                        <p class="text-muted mb-4">Probá buscando con otras palabras clave o revisá todas las publicaciones.</p>
+                        <a href="{% url 'posts:lista_posts' %}" class="btn btn-outline-primary rounded-pill px-4">
+                            Ver todos los posts
+                        </a>
+                    {% else %}
+                        <i class="bi bi-journal-x fs-1 text-muted mb-3 d-block"></i>
+                        <h3 class="h5 fw-bold">Aún no hay posts publicados</h3>
+                        <p class="text-muted mb-4">Sé el primero en compartir una publicación en el blog.</p>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'posts:crear_post' %}" class="btn btn-primary rounded-pill px-4">
+                                <i class="bi bi-plus-lg me-1"></i>Escribir primer post
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
 {% endblock %}

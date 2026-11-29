@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import MinLengthValidator
 from django.utils.text import slugify
 from django.conf import settings
 
@@ -15,9 +16,9 @@ class Post(models.Model):
     ]
     
     #Atributo/Campo de modelo titulo con un maximo de 200 caracteres
-    titulo = models.CharField(max_length=200)
+    titulo = models.CharField(max_length=200, validators=[MinLengthValidator(5)])
     #Atributo/Campo de modelo contenido, donde el autor redacta el post
-    contenido = models.TextField()
+    contenido = models.TextField(validators=[MinLengthValidator(20)])
     #Atributo/Campo de modelo autor, donde se muestra el nombre del autor del post
     autor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,null=True, blank=True)
     #Atributo/Campo de modelo fecha, donde se indica la fechad e creaciond el posts

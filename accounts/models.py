@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.validators import MinLengthValidator
 
 # Create your models here.
 
@@ -8,7 +9,7 @@ from django.contrib.auth.models import User
 # Modelo para el perfil de las cuentas de usuarios
 class Perfil (models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="perfil")
-    biografia = models.TextField(max_length=500, blank=True)
+    biografia = models.TextField(max_length=500, blank=True, validators=[MinLengthValidator(10)])
     link_web = models.URLField(max_length=200, blank=True)
     avatar = models.ImageField(upload_to="avatares/", null=True, blank=True)
     

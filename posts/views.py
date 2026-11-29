@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponseForbidden
+from django.db.models import Q
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from .models import Post
 from .forms import PostForm
 
@@ -10,12 +12,20 @@ from .forms import PostForm
 def lista_posts(request):
     
     #Se obtienen todos los posts de la base de datos 
-    posts = Post.objects.all() 
+    posts = Post.objects.filter(estado = "publicado") 
+    
+    # Capturamos lo que el usuario escribió en el buscador (?q=...)
+    busqueda = request.GET.get("q", "").strip()
+    
+    if busqueda:
+    # Filtramos si 'busqueda' aparece en el título O en el contenido
+        posts = posts.filter(Q(titulo__icontains=busqueda) | Q(contenido__icontains=busqueda))
     
     #Crea el contexto para que el template pueda usar la  información
     contexto = {
         "posts": posts,
-        "page_title": "Últimos posts"
+        "page_title": "Últimos posts",
+        "busqueda": busqueda,
         }
     
     return render(request, "posts/lista_posts.html", contexto)
@@ -26,11 +36,12 @@ def crear_post (request):
     
     #Si la request es de tipo POST, obtiene los datos que vienen y guardalos en el formulario 
     if request.method == "POST":
-        form = PostForm(request.POST, request.FILE)
+        form = PostForm(request.POST, request.FILES)
         if form.is_valid():
             post = form.save(commit=False)
             post.autor = request.user
             post.save()
+            messages.success(request, 'El post fue creado correctamente.')
             return redirect("posts:lista_posts")
         
     # Si es de tipo GET, solo mostra un formulario vacio
@@ -64,6 +75,7 @@ def editar_post (request, slug):
         #Valido que los cambios esten bien hechos y guardo
         if form.is_valid():
             form.save()
+            messages.success(request, "El post fue editado correctamente")
             return redirect("posts:detalle_post", slug=post.slug)
     
     #Si la peticion es tipo GET solo genera un formulario con los datos actuales del post.
@@ -109,6 +121,7 @@ def eliminar_post (request, slug):
     #Si el usuario confirma que elimina, obtengo un metodo POST
     if request.method == "POST":
         post.delete()
+        messages.success(request, "El post fue eliminado correctamente")
         return redirect("posts:lista_posts")
     
     # Crea un contexto para que el template pueda renderizar

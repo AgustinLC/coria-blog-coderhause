@@ -7,19 +7,56 @@
 <!-- Rellenamos el contenido y lo pasamos a base.html -->
 {% block content %}
 
-    <!--Boton para volver a la lista de post-->
-    <a href="{% url 'posts:lista_posts' %}">Volver a la lista de posts</a>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
 
-    <!--Titulo de la pagina-->
-    <h2>{{ title_page }}</h2>
+            <!-- Navegación superior -->
+            <div class="mb-4">
+                <a href="{% url 'posts:lista_posts' %}" class="btn btn-light border btn-sm rounded-pill px-3 text-muted fw-medium">
+                    <i class="bi bi-arrow-left me-1"></i>Volver a los posts
+                </a>
+            </div>
 
-    <!--Formulario para crear un nuevo post-->
-    <p>Aqui se va a mostarar el model form</p>
-    <form method="post", enctype="multipart/form-data">
-        {% csrf_token %}
+            <!-- Tarjeta del formulario -->
+            <div class="card-clean p-4 p-md-5">
+                <!-- Encabezado -->
+                <div class="mb-4 pb-3 border-bottom">
+                    <h1 class="h3 fw-bold mb-1">
+                        <i class="bi bi-pencil-square text-primary me-2"></i>{{ title_page|default:"Crear nuevo post" }}
+                    </h1>
+                    <p class="text-muted small mb-0">
+                        Completa los campos para publicar tu artículo en el blog.
+                    </p>
+                </div>
 
-        {{ form.as_p}}
+                <!-- Formulario -->
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
 
-        <button type="submit">{{ texto_button }}</button>
-    </form>
+                    {% for field in form %}
+                        <div class="campo-formulario">
+                            <label>{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="error-campo">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <!-- Botones de acción -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{% url 'posts:lista_posts' %}" class="btn btn-outline-secondary rounded-pill px-4 fw-medium">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-medium">
+                            <i class="bi bi-check2-circle me-1"></i>{{ texto_button|default:"Publicar" }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
 {% endblock %}

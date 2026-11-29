@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, reverse_lazy
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView, PasswordChangeDoneView
 from . import views
 
@@ -13,7 +13,14 @@ urlpatterns = [
     #URL que utiliza vista predeterminada de Django para deslogearse
     path("logout/", LogoutView.as_view(template_name="accounts/logout.html"), name="logout"),
     #URL que utiliza vista predeterminada de Django para cambiar contraseña
-    path("cambiar_contraseña/", PasswordChangeView.as_view(template_name="accounts/cambiar_contraseña.html"), name="cambiar_contraseña"),
+    path(
+        "cambiar_contraseña/",
+        PasswordChangeView.as_view(
+            template_name="accounts/cambiar_contraseña.html",
+            success_url=reverse_lazy("accounts:contraseña_cambiada"),
+        ),
+        name="cambiar_contraseña",
+    ),
     path("contraseña_cambiada/", PasswordChangeDoneView.as_view(template_name="accounts/contraseña_cambiada.html"),name="contraseña_cambiada",),
     #URL que muestra el perfil del usuario
     path("perfil/", views.perfil, name="perfil"),

@@ -27,4 +27,7 @@ class PostForm(forms.ModelForm):
                 "placeholder": "Escribe el contenido del post",
                 "rows": 6
             }),
+            "imagen": forms.ClearableFileInput(attrs={
+                "class": "form-control custom-file-widget"
+            }),
         }
