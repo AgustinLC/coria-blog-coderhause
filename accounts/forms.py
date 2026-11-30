@@ -6,11 +6,23 @@ from .models import Perfil
 #Formulario para registrar un usuario (no necesita modelo porque es de Django)
 class RegistroUsuarioForm(UserCreationForm):
     #Sobrescribimos email del modelo User para hacerlo obligatorio
-    email = forms.EmailField(required=True)
+    email = forms.EmailField(
+        required=True,
+        label="Correo electrónico",
+        widget=forms.EmailInput(attrs={"placeholder": "Escribe tu email"}),
+    )
     #Sobrescribimos nombre del modelo User para hacerlo obligatorio
-    first_name = forms.CharField(required=True)
+    first_name = forms.CharField(
+        required=True,
+        label="Nombre",
+        widget=forms.TextInput(attrs={"placeholder": "Escribe tu nombre"}),
+    )
     #Sobrescribimos apellido del modelo User para hacerlo obligatorio
-    last_name = forms.CharField(required=True)
+    last_name = forms.CharField(
+        required=True,
+        label="Apellido",
+        widget=forms.TextInput(attrs={"placeholder": "Escribe tu apellido"}),
+    )
 
     class Meta:
         #Indica el modelo que debe usar para el formulario(Propio de django)
@@ -20,9 +32,6 @@ class RegistroUsuarioForm(UserCreationForm):
         #Personaliza los nombres que debe mostrar sobre los campos
         labels = {
             "username": "Nombre de usuario",
-            "email": "Correo electrónico",
-            "first_name": "Nombre",
-            "last_name": "Apellido",
             "password1": "Contraseña",
             "password2": "Repita la contraseña",
         }
@@ -30,15 +39,6 @@ class RegistroUsuarioForm(UserCreationForm):
         widgets = {
             "username": forms.TextInput(attrs={
                         "placeholder": "Escribe el nombre de usuario"
-            }),
-            "email": forms.TextInput(attrs={
-                        "placeholder": "Escribe email"
-            }),
-            "first_name": forms.TextInput(attrs={
-                        "placeholder": "Escribe tu nombre"
-            }),
-            "last_name": forms.TextInput(attrs={
-                        "placeholder": "Escribe tu apellido"
             }),
             "password1": forms.PasswordInput(attrs={
                         "placeholder": "Escribe tu contraseña"

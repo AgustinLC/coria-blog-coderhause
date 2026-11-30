@@ -18,9 +18,12 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from posts.views import lista_posts
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # Ruta raíz al abrir la web
+    path('', lista_posts, name='home'),
     #Incluye todas las rutas de la app posts
     path('posts/', include("posts.urls")),
     #Incluye todas las rutas de la app accounts

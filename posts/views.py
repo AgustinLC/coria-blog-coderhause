@@ -93,7 +93,6 @@ def editar_post (request, slug):
     return render(request, "posts/editar_post.html", contexto)
 
 # Funcion/Vista para mostrar un post
-@login_required
 def detalle_post (request, slug):
     
     #Obtengo un post especifico a traves del campo slug o devuelvo 404
